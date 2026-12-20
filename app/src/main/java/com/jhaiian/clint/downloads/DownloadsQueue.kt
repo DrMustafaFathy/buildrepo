@@ -654,7 +654,7 @@ internal fun DownloadCard(
     history: List<Long>,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
-    onToggleSelect: () -> Unit,
+    onToggleSelect: () -> Unit = {},
     onToggleExpand: () -> Unit,
     onPause: (Int) -> Unit,
     onResume: (Int) -> Unit,
