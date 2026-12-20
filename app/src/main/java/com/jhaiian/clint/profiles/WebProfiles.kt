@@ -17,6 +17,7 @@ enum class ProfileDeleteResult { DELETED, IN_USE }
 object WebProfiles {
 
     const val DEFAULT_ID = "default"
+    const val INCOGNITO_PROFILE_ID = "__clint_incognito__"
     const val PROFILE_HEADER = "X-Clint-Profile"
 
     private val tabProfiles = ConcurrentHashMap<String, String>()
@@ -38,6 +39,16 @@ object WebProfiles {
             cookieManagers[profileId] = profile.cookieManager
             WebViewCompat.setProfile(webView, profileId)
         }
+    }
+
+    fun bindIncognito(webView: WebView) {
+        if (!isSupported()) return
+        bind(webView, INCOGNITO_PROFILE_ID)
+    }
+
+    fun clearIncognito() {
+        if (!isSupported()) return
+        clearData(INCOGNITO_PROFILE_ID)
     }
 
     fun profileOf(webView: WebView): String {

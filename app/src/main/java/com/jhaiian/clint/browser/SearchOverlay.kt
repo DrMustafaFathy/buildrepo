@@ -1,5 +1,6 @@
 package com.jhaiian.clint.browser
 
+import androidx.activity.compose.BackHandler
 import com.jhaiian.clint.ui.ClintDropdownMenu
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -69,6 +70,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -165,8 +167,14 @@ internal fun SearchOverlay(
     val colors = LocalClintColors.current
     val density = LocalDensity.current
     val context = LocalContext.current
+    val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusRequester = remember { FocusRequester() }
+    BackHandler(enabled = true) {
+        keyboardController?.hide()
+        focusManager.clearFocus(force = true)
+        onClose()
+    }
     val fieldState = remember { TextFieldState(initialText, TextRange(0, initialText.length)) }
     val currentOnQueryChange by rememberUpdatedState(onQueryChange)
     val query by remember { derivedStateOf { fieldState.text.toString().trim() } }

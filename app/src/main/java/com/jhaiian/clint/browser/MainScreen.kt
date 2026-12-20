@@ -1,4 +1,5 @@
 package com.jhaiian.clint.browser
+import androidx.activity.compose.BackHandler
 import com.jhaiian.clint.browser.home.ClintHomeScreen
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -126,6 +127,7 @@ internal fun MainScreen(activity: MainActivity, state: MainUiState) {
     val density = LocalDensity.current
     val colors = LocalClintColors.current
     var tabSwitcherOpen by remember { mutableStateOf(false) }
+    BackHandler(enabled = tabSwitcherOpen) { tabSwitcherOpen = false }
     val hideStatusBar = state.hideStatusBar
     val hideSystemNavigation = state.hideSystemNavigation
     val rawStatusBarPx = WindowInsets.statusBars.getTop(density)
@@ -553,7 +555,7 @@ private fun TopToolbar(
             onMediaCaptureClick = { activity.mountMediaCaptureDialog() },
             showHomeButton = state.showHomeButton,
             stripUrlScheme = state.stripUrlScheme,
-            onHomeClick = { activity.navGoHome() },
+            onHomeClick = { activity.onMenuDownloads() },
             onSwipeTabChange = { direction -> activity.onSwipeTabChange(direction) },
             onSiteInfoClick = { if (!activity.openSiteInfo()) activity.openSearchOverlay(isBottom = false) },
             openTabsSwipeDirection = 1
@@ -768,7 +770,7 @@ private fun BottomToolbar(
             showHomeButton = state.showHomeButton,
             homeButtonOnRight = state.homeButtonOnRight,
             stripUrlScheme = state.stripUrlScheme,
-            onHomeClick = { activity.navGoHome() },
+            onHomeClick = { activity.onMenuDownloads() },
             onSwipeTabChange = { direction -> activity.onSwipeTabChange(direction) },
             onSiteInfoClick = { if (!activity.openSiteInfo()) activity.openSearchOverlay(isBottom = true) },
             openTabsSwipeDirection = -1,

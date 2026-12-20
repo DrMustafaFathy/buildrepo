@@ -159,6 +159,11 @@ internal fun MainActivity.pasteAndGo(isBottom: Boolean) {
 
 internal fun MainActivity.closeSearchOverlay() {
     uiState.searchOverlayOpen = false
+    currentFocus?.let { view ->
+        val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+        imm?.hideSoftInputFromWindow(view.windowToken, 0)
+        view.clearFocus()
+    }
     suggestionFetcher?.cancel()
     lastOnlineSuggestions = emptyList()
     uiState.suggestions = emptyList()

@@ -46,6 +46,7 @@ internal fun MainActivity.closeAllIncognitoTabs() {
         if (target != null) activateTab(target.id)
     }
     tabManager.tabs.filter { it.isIncognito }.map { it.id }.forEach { onTabClosed(it) }
+    WebProfiles.clearIncognito()
     if (tabManager.activeTab?.isIncognito != false) switchToTabMode(false)
     onTabGroupsChanged()
     recordBrowsingMode()
@@ -315,13 +316,9 @@ internal fun MainActivity.attachActiveWebView() {
     uiState.activePage = tab.webView.pageState
     updateBookmarkIcon()
     BlockedRequestCounter.setActiveTab(tab.id)
-    if (tab.isIncognito) {
-        CookieManager.getInstance().setAcceptCookie(false)
-    } else {
-        val cookieManager = WebProfiles.cookieManagerFor(tab.webView)
-        cookieManager.setAcceptCookie(true)
-        cookieManager.setAcceptThirdPartyCookies(tab.webView, !prefs.getBoolean("block_third_party_cookies", false))
-    }
+    val cookieManager = WebProfiles.cookieManagerFor(tab.webView)
+    cookieManager.setAcceptCookie(true)
+    cookieManager.setAcceptThirdPartyCookies(tab.webView, !prefs.getBoolean("block_third_party_cookies", false))
     resetBars()
     attachScrollListener(tab.webView)
     injectScrollTracker(tab.webView)
@@ -441,7 +438,7 @@ internal fun MainActivity.returnHomeOnBack(tab: BrowserTab): Boolean {
 private fun homepageKey(url: String): String =
     url.substringBefore('#').substringAfter("://").removePrefix("www.").trimEnd('/').lowercase()
 
-private fun MainActivity.closeTabToLastUsed(tab: BrowserTab): Boolean {
+internal fun MainActivity.closeTabToLastUsed(tab: BrowserTab): Boolean {
     if (tab.isPinned || tab.isRefreshLinkTab) return false
     val shortcutId = tabManager.effectiveShortcutId(tab)
     val target = tabManager.tabs

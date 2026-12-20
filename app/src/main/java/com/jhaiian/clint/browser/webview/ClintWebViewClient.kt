@@ -257,7 +257,7 @@ class ClintWebViewClient(
 
         if (request.isForMainFrame && tryOpenInApp(view, uri)) return true
 
-        if (request.isForMainFrame) {
+        if (request.isForMainFrame && request.method.equals("GET", ignoreCase = true) && !request.isRedirect) {
             val uriStr = uri.toString()
             if (pendingHeaderLoad == uriStr) {
                 pendingHeaderLoad = null

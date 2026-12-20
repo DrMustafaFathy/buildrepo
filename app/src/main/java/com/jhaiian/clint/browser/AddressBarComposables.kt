@@ -1,6 +1,6 @@
 package com.jhaiian.clint.browser
 import com.jhaiian.clint.ui.status.formatCompactCount
-import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Search
@@ -99,12 +99,15 @@ private fun AddressBarHomeButton(onClick: () -> Unit, modifier: Modifier = Modif
             .clip(CircleShape)
             .clickable(onClick = onClick)
     ) {
+        // === DOWNLOADS_TOOLBAR_ICON ===
+        // تغيير أيقونة زر الرجوع للتحميلات في الشريط العلوي من هنا
         Icon(
-            imageVector = Icons.Filled.Home,
-            contentDescription = stringResource(R.string.home),
+            imageVector = Icons.Filled.Download,
+            contentDescription = stringResource(R.string.menu_downloads),
             tint = colors.iconTint,
             modifier = Modifier.size(22.dp)
         )
+        // === END DOWNLOADS_TOOLBAR_ICON ===
     }
 }
 

@@ -56,10 +56,10 @@ internal fun MainActivity.createWebView(isIncognito: Boolean, profileId: String 
     val webView = ClintWebView(WebAppearance.trackedContentContext(this, prefs, webFollowsAppTheme))
     webView.incognitoTab = isIncognito
     webView.findRequestHandler = { text -> if (tabManager.activeTab?.webView === webView) openFind(text) }
-    if (!isIncognito) WebProfiles.bind(webView, profileId)
+    if (isIncognito) WebProfiles.bindIncognito(webView) else WebProfiles.bind(webView, profileId)
     val settings = webView.settings
     settings.javaScriptEnabled = prefs.getBoolean("javascript_enabled", true)
-    settings.domStorageEnabled = !isIncognito
+    settings.domStorageEnabled = true
     settings.cacheMode = if (isIncognito) WebSettings.LOAD_NO_CACHE else WebSettings.LOAD_DEFAULT
     settings.setSupportZoom(true)
     settings.setSupportMultipleWindows(true)
@@ -78,13 +78,9 @@ internal fun MainActivity.createWebView(isIncognito: Boolean, profileId: String 
     if (!isIncognito && WebViewFeature.isFeatureSupported(WebViewFeature.WEB_AUTHENTICATION)) {
         WebSettingsCompat.setWebAuthenticationSupport(settings, WebSettingsCompat.WEB_AUTHENTICATION_SUPPORT_FOR_APP)
     }
-    if (isIncognito) {
-        CookieManager.getInstance().setAcceptCookie(false)
-    } else {
-        val cookieManager = WebProfiles.cookieManagerFor(webView)
-        cookieManager.setAcceptCookie(true)
-        cookieManager.setAcceptThirdPartyCookies(webView, !prefs.getBoolean("block_third_party_cookies", false))
-    }
+    val cookieManager = WebProfiles.cookieManagerFor(webView)
+    cookieManager.setAcceptCookie(true)
+    cookieManager.setAcceptThirdPartyCookies(webView, !prefs.getBoolean("block_third_party_cookies", false))
     ClintAutofill.apply(webView, isIncognito, prefs.getBoolean(ClintAutofill.PREF_AUTOFILL_ENABLED, ClintAutofill.DEFAULT_AUTOFILL_ENABLED))
     webView.addJavascriptInterface(NestedScrollBridge(), "NestedScrollBridge")
     webView.addJavascriptInterface(VideoTakeoverBridge(this, webView), "ClintVideoBridge")
@@ -376,7 +372,9 @@ internal fun MainActivity.applyJavaScript() {
 internal fun MainActivity.applyCookiePolicy() {
     val blockThirdParty = prefs.getBoolean("block_third_party_cookies", false)
     tabManager.tabs.forEach { tab ->
-        if (!tab.isIncognito) WebProfiles.cookieManagerFor(tab.webView).setAcceptThirdPartyCookies(tab.webView, !blockThirdParty)
+        val cookieManager = WebProfiles.cookieManagerFor(tab.webView)
+        cookieManager.setAcceptCookie(true)
+        cookieManager.setAcceptThirdPartyCookies(tab.webView, !blockThirdParty)
     }
     tabManager.activeTab?.webView?.reload()
 }

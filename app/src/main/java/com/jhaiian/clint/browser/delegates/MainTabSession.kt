@@ -27,9 +27,11 @@ internal fun MainActivity.discardTab(tab: BrowserTab) = discardTabs(listOf(tab))
 
 internal fun MainActivity.discardTabs(tabs: List<BrowserTab>) {
     val releasedProfiles = LinkedHashSet<String>()
+    var hadIncognito = false
     tabs.forEach { tab ->
         val index = tabManager.indexOf(tab.id)
         if (index == -1) return@forEach
+        if (tab.isIncognito) hadIncognito = true
         removeDesktopScript(tab)
         onQuiverGuardTabClosed(tab)
         uiState.megaOffers.remove(tab.id)
@@ -43,6 +45,9 @@ internal fun MainActivity.discardTabs(tabs: List<BrowserTab>) {
         tabManager.closeTab(index)
     }
     releasedProfiles.forEach { wipeTemporaryIfUnused(it) }
+    if (hadIncognito && tabManager.tabs.none { it.isIncognito }) {
+        WebProfiles.clearIncognito()
+    }
 }
 
 private fun MainActivity.wipeTemporaryIfUnused(profileId: String) {

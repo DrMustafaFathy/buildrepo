@@ -26,7 +26,7 @@ internal fun MainActivity.showPopupAlertDialog(
         val scheme = uri.scheme?.lowercase()
         val activeWebView = tabManager.activeTab?.webView
         val client = activeWebView?.webViewClient as? ClintWebViewClient
-        if (scheme == "http" || scheme == "https") {
+        if ((scheme == "http" || scheme == "https") && !isUserGesture && !isSameOrigin(sourceUrl, newUrl)) {
             if (client == null || !client.tryOpenInApp(activeWebView, uri)) {
                 openNewTab(isIncognito = isIncognito, url = newUrl, openerTabId = sourceTabId)
             }

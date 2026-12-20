@@ -666,12 +666,12 @@ open class MainActivity : ClintActivity(), OverlayHostActivity, SnackbarHostActi
                     exitFullscreen()
                     return
                 }
-                if (uiState.find.open && !uiState.searchOverlayOpen) {
-                    if (uiState.find.listOpen) uiState.find.listOpen = false else closeFind()
-                    return
-                }
                 if (uiState.searchOverlayOpen) {
                     closeSearchOverlay()
+                    return
+                }
+                if (uiState.find.open) {
+                    if (uiState.find.listOpen) uiState.find.listOpen = false else closeFind()
                     return
                 }
                 val activeTab = tabManager.activeTab
@@ -683,6 +683,29 @@ open class MainActivity : ClintActivity(), OverlayHostActivity, SnackbarHostActi
                 if (isWebApp) {
                     moveTaskToBack(true)
                     return
+                }
+                if (activeTab != null && (closePopupTabToOpener(activeTab) || closeTabToLastUsed(activeTab))) {
+                    return
+                }
+                // Closing the last tab in this mode: return to Downloads and leave a clean New Tab state.
+                if (activeTab != null) {
+                    if (activeTab.isIncognito) {
+                        discardTab(activeTab)
+                        val fallback = tabManager.tabs
+                            .filter { !it.isIncognito && tabManager.isRegularTab(it) }
+                            .maxByOrNull { it.lastActiveAt }
+                        if (fallback != null) {
+                            activateTab(fallback.id)
+                        } else {
+                            openNewTab(isIncognito = false, url = getHomepageUrl(false))
+                        }
+                    } else if (!uiState.isHomePage) {
+                        val home = getHomepageUrl(false)
+                        activeTab.url = home
+                        wv?.loadUrlReplacingHistory(home)
+                        wv?.clearHistory()
+                        updateAddressBar(home)
+                    }
                 }
                 returnToDownloads()
             }

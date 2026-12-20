@@ -14,10 +14,12 @@ import android.webkit.PermissionRequest
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
+import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import com.jhaiian.clint.browser.dialogs.JsDialogRequest
 import com.jhaiian.clint.browser.dialogs.JsDialogType
+import com.jhaiian.clint.profiles.WebProfiles
 
 class ClintWebChromeClient(
     private val isActive: () -> Boolean = { true },
@@ -114,8 +116,12 @@ class ClintWebChromeClient(
         val hijackedFullscreenExit = SystemClock.elapsedRealtime() - fullscreenExitedAtMs < FULLSCREEN_EXIT_POPUP_GUARD_MS
         if (resultMsg == null || (!isUserGesture && (isFullscreenActive() || hijackedFullscreenExit))) return false
         val helperWebView = WebView(view.context)
+        val openerProfile = WebProfiles.profileOf(view)
+        if (openerProfile != WebProfiles.DEFAULT_ID) WebProfiles.bind(helperWebView, openerProfile)
         helperWebView.settings.javaScriptEnabled = true
-        helperWebView.settings.domStorageEnabled = false
+        helperWebView.settings.domStorageEnabled = true
+        helperWebView.settings.userAgentString = view.settings.userAgentString
+        helperWebView.settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
         helperWebView.settings.javaScriptCanOpenWindowsAutomatically = false
         val mainHandler = Handler(Looper.getMainLooper())
         var released = false
