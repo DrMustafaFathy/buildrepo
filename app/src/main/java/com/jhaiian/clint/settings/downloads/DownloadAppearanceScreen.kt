@@ -195,6 +195,7 @@ private fun DownloadPreviewCard(appearance: DownloadAppearance) {
                             history = emptyList(),
                             onClick = {},
                             onLongClick = {},
+                            onToggleSelect = {},
                             onToggleExpand = {},
                             onPause = {},
                             onResume = {},
