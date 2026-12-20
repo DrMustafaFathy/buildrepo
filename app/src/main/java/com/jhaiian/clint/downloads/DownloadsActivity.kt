@@ -350,8 +350,7 @@ open class DownloadsActivity :ClintActivity(), OverlayHostActivity, SnackbarHost
                         onExit = { finish() },
                         onOpenItem = { item -> handleOpenItem(item) },
                         onDownloadSettingsClick = {
-                            startActivity(Intent(this@DownloadsActivity, SettingsActivity::class.java)
-                                .putExtra(SettingsActivity.EXTRA_OPEN_FRAGMENT, "download_settings"))
+                            startActivity(Intent(this@DownloadsActivity, SettingsActivity::class.java))
                         },
                         onGrabberClick = { GrabberActivity.launch(this@DownloadsActivity) },
                         onPause = { id -> ClintDownloadManager.pauseByUser(this@DownloadsActivity, id) },

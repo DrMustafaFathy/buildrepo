@@ -56,9 +56,12 @@ internal fun MainActivity.updateMainContentInsets() {
         swipeRefreshView.isEnabled = false
         return
     }
+    val plan = barHidePlan()
+    val hidesTop = plan?.hidesTop == true
+    val hidesBottom = plan?.hidesBottom == true
     val contentBarHeight = (uiState.topBarFullHeightPx - uiState.statusBarInsetPx).coerceAtLeast(0)
-    val topCollapsed = uiState.topBarFraction > 0f || uiState.topBarAnimating
-    val bottomCollapsed = uiState.bottomBarFraction > 0f || uiState.bottomBarAnimating
+    val topCollapsed = hidesTop || uiState.topBarFraction > 0f || uiState.topBarAnimating
+    val bottomCollapsed = hidesBottom || uiState.bottomBarFraction > 0f || uiState.bottomBarAnimating
     val visibleTop = uiState.statusBarInsetPx + if (topCollapsed) 0 else contentBarHeight
     val visibleBottom = maxOf(if (bottomCollapsed) 0 else uiState.bottomBarFullHeightPx, uiState.systemNavInsetPx)
     uiState.contentPaddingTopPx = visibleTop
@@ -66,9 +69,12 @@ internal fun MainActivity.updateMainContentInsets() {
     val find = uiState.find
     val findTop = if (find.open && find.barAtTop) find.barHeightPx else 0
     val findBottom = if (find.open && !find.barAtTop) find.barHeightPx else 0
-    swipeRefreshView.setPadding(0, visibleTop + findTop, 0, maxOf(visibleBottom, uiState.imeInsetPx) + findBottom)
+    val desiredTop = visibleTop + findTop
+    val desiredBottom = maxOf(visibleBottom, uiState.imeInsetPx) + findBottom
+    if (swipeRefreshView.paddingTop != desiredTop || swipeRefreshView.paddingBottom != desiredBottom) {
+        swipeRefreshView.setPadding(0, desiredTop, 0, desiredBottom)
+    }
     webContainer.translationY = if (topCollapsed) (1f - uiState.topBarFraction) * contentBarHeight else 0f
-    val plan = barHidePlan()
     swipeRefreshView.isEnabled = plan == null || hiddenFraction(plan) < 1f
 }
 

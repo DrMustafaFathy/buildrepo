@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -423,22 +424,10 @@ private fun DownloadsToolbar(
             IconButton(onClick = { state.isSearchMode = true }) {
                 Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.downloads_search), tint = colors.iconTint)
             }
-            Box {
-                IconButton(onClick = { state.overflowMenuOpen = true }) {
-                    Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.downloads_overflow_menu_desc), tint = colors.iconTint)
-                }
-                DownloadsOverflowMenu(
-                    expanded = state.overflowMenuOpen,
-                    onDismiss = { state.overflowMenuOpen = false },
-                    onResumeAll = onResumeAll,
-                    onPauseAll = onPauseAll,
-                    onSettings = onDownloadSettingsClick,
-                    onGrabber = onGrabberClick,
-                    onDownloadLog = if (DownloadLog.enabled || DownloadLog.hasLog(context, DownloadLog.GLOBAL_ID)) {
-                        { state.logViewerId = DownloadLog.GLOBAL_ID }
-                    } else null,
-                    onYtDlpEngine = { state.ytDlpEngineDialogOpen = true }
-                )
+            // === HIDDEN_LEGACY_FEATURE: downloads_overflow_menu (media_grabber, download_log, duplicate pause/resume) ===
+            // Legacy DownloadsOverflowMenu preserved in DownloadsMenus.kt; yt-dlp Engine lives inside DownloadSettingsScreen.
+            IconButton(onClick = onDownloadSettingsClick) {
+                Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings), tint = colors.iconTint)
             }
         }
         if (state.isInSelectionMode) {

@@ -141,7 +141,7 @@ fun ToolbarCustomizationScreen(
 ) {
     val colors = LocalClintColors.current
     var showHome by remember { mutableStateOf(prefs.getBoolean("show_home_button", true)) }
-    var showTranslate by remember { mutableStateOf(prefs.getBoolean(PREF_TRANSLATION_SHOW_BUTTON, true)) }
+    var showTranslate by remember { mutableStateOf(prefs.getBoolean(PREF_TRANSLATION_SHOW_BUTTON, false)) }
     var dialog by remember { mutableStateOf<String?>(null) }
     val shapeOptions = listOf(
         HOMEPAGE_SHAPE_PILL to stringResource(R.string.homepage_shape_pill),

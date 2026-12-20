@@ -105,7 +105,7 @@ class PageTranslator(private val webView: ClintWebView) {
                 startTranslation(docLanguage, target)
             }
             TranslationLanguageSetting.OFFER -> {
-                if (prefs.getBoolean(PREF_TRANSLATION_OFFER, true) && mutableState.value.canTranslate) {
+                if (prefs.getBoolean(PREF_TRANSLATION_OFFER, false) && mutableState.value.canTranslate) {
                     ClintTranslations.offerHandler?.invoke(webView)
                 }
             }

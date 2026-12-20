@@ -15,12 +15,12 @@ import kotlinx.coroutines.launch
 private const val SETTINGS_DESTINATION_TRANSLATIONS = "translations"
 
 internal fun MainActivity.setupTranslations() {
-    uiState.showTranslateButton = prefs.getBoolean(PREF_TRANSLATION_SHOW_BUTTON, true)
+    uiState.showTranslateButton = prefs.getBoolean(PREF_TRANSLATION_SHOW_BUTTON, false)
 }
 
 internal fun MainActivity.onTranslationPrefChanged(key: String?) {
     if (key == PREF_TRANSLATION_SHOW_BUTTON) {
-        uiState.showTranslateButton = prefs.getBoolean(PREF_TRANSLATION_SHOW_BUTTON, true)
+        uiState.showTranslateButton = prefs.getBoolean(PREF_TRANSLATION_SHOW_BUTTON, false)
     }
 }
 

@@ -170,5 +170,5 @@ internal class MainUiState(private val desktopMode: DesktopMode) {
     var parentalGate by mutableStateOf<ParentalGateRequest?>(null)
     var quiverGuardBlockedRequest by mutableStateOf<QuiverGuardBlockedRequest?>(null)
     var translateBarRequest by mutableStateOf<TranslateBarRequest?>(null)
-    var showTranslateButton by mutableStateOf(true)
+    var showTranslateButton by mutableStateOf(false)
 }

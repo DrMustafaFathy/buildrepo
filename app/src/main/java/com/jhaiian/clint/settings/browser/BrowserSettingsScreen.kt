@@ -98,12 +98,14 @@ fun BrowserSettingsScreen(
                 onClick = { state.searchSuggestionsApiDialogOpen = true },
                 summary = if (state.searchSuggestionsApi == "off") stringResource(R.string.suggestions_api_off) else engineSummaryText(state.searchSuggestionsApi)
             )
-            SettingsRow(BrowserSettings.SUGGESTIONS, onClick = onSuggestionsRowClicked)
+            // === HIDDEN_LEGACY_FEATURE: browser_suggestions_settings ===
+            // SettingsRow(BrowserSettings.SUGGESTIONS, onClick = onSuggestionsRowClicked)
         }
 
-        SettingsGroup(BrowserSettings.HOMEPAGE_SECTION) {
-            SettingsRow(BrowserSettings.HOMEPAGE, onClick = onHomepageRowClicked)
-        }
+        // === HIDDEN_LEGACY_FEATURE: browser_homepage_settings ===
+        // SettingsGroup(BrowserSettings.HOMEPAGE_SECTION) {
+        //     SettingsRow(BrowserSettings.HOMEPAGE, onClick = onHomepageRowClicked)
+        // }
 
 
         SettingsGroup(BrowserSettings.TABS) {
@@ -128,13 +130,15 @@ fun BrowserSettingsScreen(
             SettingsRow(BrowserSettings.VIDEO_PLAYER, onClick = onVideoPlayerRowClicked)
             SettingsRow(BrowserSettings.TRANSLATIONS, onClick = onTranslationsRowClicked)
             SettingsRow(BrowserSettings.FIND_IN_PAGE, onClick = onFindInPageRowClicked)
-            SettingsRow(BrowserSettings.USER_SCRIPTS, onClick = onUserScriptsRowClicked)
+            // === HIDDEN_LEGACY_FEATURE: browser_user_scripts ===
+            // SettingsRow(BrowserSettings.USER_SCRIPTS, onClick = onUserScriptsRowClicked)
         }
 
         SettingsGroup(BrowserSettings.TOOLS) {
             SettingsRow(BrowserSettings.BOOKMARKS, onClick = onBookmarksRowClicked)
-            SettingsRow(BrowserSettings.PROFILES, onClick = onProfilesRowClicked)
-            SettingsRow(BrowserSettings.SHORTCUT_MANAGER, onClick = onShortcutManagerRowClicked)
+            // === HIDDEN_LEGACY_FEATURE: browser_profiles_and_shortcuts ===
+            // SettingsRow(BrowserSettings.PROFILES, onClick = onProfilesRowClicked)
+            // SettingsRow(BrowserSettings.SHORTCUT_MANAGER, onClick = onShortcutManagerRowClicked)
         }
 
         SettingsGroup(BrowserSettings.PROTECTION) {
@@ -176,38 +180,15 @@ fun BrowserSettingsScreen(
             )
         }
 
-        SettingsGroup(BrowserSettings.CUSTOM_PROMPTS) {
-            SettingsRow(
-                BrowserSettings.CUSTOM_SELECT_MENUS,
-                onClick = onCustomSelectMenusRowClicked,
-                trailing = { ClintSwitch(checked = state.customSelectMenus) }
-            )
-            SettingsRow(
-                BrowserSettings.CUSTOM_DATE_TIME_PICKERS,
-                onClick = onCustomDateTimePickersRowClicked,
-                trailing = { ClintSwitch(checked = state.customDateTimePickers) }
-            )
-            SettingsRow(
-                BrowserSettings.CUSTOM_COLOR_PICKER,
-                onClick = onCustomColorPickerRowClicked,
-                trailing = { ClintSwitch(checked = state.customColorPicker) }
-            )
-            SettingsRow(
-                BrowserSettings.CUSTOM_JS_DIALOGS,
-                onClick = onCustomJsDialogsRowClicked,
-                trailing = { ClintSwitch(checked = state.customJsDialogs) }
-            )
-            SettingsRow(
-                BrowserSettings.CUSTOM_HTTP_AUTH,
-                onClick = onCustomHttpAuthRowClicked,
-                trailing = { ClintSwitch(checked = state.customHttpAuth) }
-            )
-            SettingsRow(
-                BrowserSettings.CUSTOM_SSL_WARNINGS,
-                onClick = onCustomSslWarningsRowClicked,
-                trailing = { ClintSwitch(checked = state.customSslWarnings) }
-            )
-        }
+        // === HIDDEN_LEGACY_FEATURE: browser_custom_prompts ===
+        // SettingsGroup(BrowserSettings.CUSTOM_PROMPTS) {
+        //     SettingsRow(BrowserSettings.CUSTOM_SELECT_MENUS, ...)
+        //     SettingsRow(BrowserSettings.CUSTOM_DATE_TIME_PICKERS, ...)
+        //     SettingsRow(BrowserSettings.CUSTOM_COLOR_PICKER, ...)
+        //     SettingsRow(BrowserSettings.CUSTOM_JS_DIALOGS, ...)
+        //     SettingsRow(BrowserSettings.CUSTOM_HTTP_AUTH, ...)
+        //     SettingsRow(BrowserSettings.CUSTOM_SSL_WARNINGS, ...)
+        // }
     }
 }
 

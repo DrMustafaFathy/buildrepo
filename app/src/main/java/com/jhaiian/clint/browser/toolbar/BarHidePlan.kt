@@ -6,7 +6,7 @@ import com.jhaiian.clint.util.get
 
 object ToolbarPrefs {
     val ADDRESS_BAR_POSITION = StringPref("address_bar_position", "top")
-    val SCROLL_HIDE_MODE = StringPref("scroll_hide_mode", "off")
+    val SCROLL_HIDE_MODE = StringPref("scroll_hide_mode", "search_bar")
 
     private val SPLIT_SCROLL_HIDE_MODES = setOf("off", "search_bar", "navigation_bar", "both")
 

@@ -1,11 +1,15 @@
 package com.jhaiian.clint.settings.main
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -15,6 +19,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,17 +50,69 @@ fun MainSettingsScreen(
     onSearchClick: () -> Unit,
     onDestinationClick: (SettingsDestination) -> Unit
 ) {
+    val colors = LocalClintColors.current
+    var showAdditional by rememberSaveable { mutableStateOf(false) }
+    val essentialDestinations = listOf(
+        SettingsDestination.DOWNLOADS,
+        SettingsDestination.LOOK_AND_FEEL,
+        SettingsDestination.UPDATES,
+        SettingsDestination.ABOUT
+    )
+    val additionalDestinations = listOf(
+        SettingsDestination.BACKUP_RESTORE,
+        SettingsDestination.DATA_SAVER,
+        SettingsDestination.BROWSER,
+        SettingsDestination.PRIVACY
+    )
+
     SettingsScreenScaffold {
         SettingsSearchPill(onClick = onSearchClick)
-        SupportClintCard(onClick = { onDestinationClick(SettingsDestination.SUPPORT_CLINT) })
-        SettingsListGroup.entries.forEach { group ->
-            group.label?.let { SettingsSectionLabel(stringResource(it)) }
-            MainSettingsGroup(
-                destinations = SettingsDestination.entries.filter { it.group == group },
-                versionName = versionName,
-                selected = selected,
-                onDestinationClick = onDestinationClick
+        // === HIDDEN_LEGACY_FEATURE: support_clint_card ===
+        // SupportClintCard(onClick = { onDestinationClick(SettingsDestination.SUPPORT_CLINT) })
+
+        // === HIDDEN_LEGACY_FEATURE: root_settings_hidden_items ===
+        // Hidden from main list (kept in codebase for later removal):
+        // ACCESSIBILITY, SITE_SETTINGS, PARENTAL_CONTROLS, MISC, DEBUG, SUPPORT_CLINT
+        MainSettingsGroup(
+            destinations = essentialDestinations,
+            versionName = versionName,
+            selected = selected,
+            onDestinationClick = onDestinationClick
+        )
+
+        Spacer(Modifier.height(16.dp))
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(colors.cardBackground)
+                .clickable { showAdditional = !showAdditional }
+                .padding(horizontal = 16.dp, vertical = 14.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.settings_group_advanced),
+                color = colors.primary,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.weight(1f)
             )
+            Icon(
+                imageVector = if (showAdditional) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                contentDescription = null,
+                tint = colors.primary,
+                modifier = Modifier.size(22.dp)
+            )
+        }
+        AnimatedVisibility(visible = showAdditional) {
+            Column(Modifier.padding(top = 10.dp)) {
+                MainSettingsGroup(
+                    destinations = additionalDestinations,
+                    versionName = versionName,
+                    selected = selected,
+                    onDestinationClick = onDestinationClick
+                )
+            }
         }
     }
 }

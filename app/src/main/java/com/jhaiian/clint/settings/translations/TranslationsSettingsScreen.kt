@@ -79,8 +79,8 @@ fun TranslationsSettingsPane(activity: SettingsActivity) {
     val locale = remember(configuration) { ClintTranslations.appLocale(activity) }
     val scope = rememberCoroutineScope()
 
-    var offerEnabled by remember { mutableStateOf(prefs.getBoolean(PREF_TRANSLATION_OFFER, true)) }
-    var showButton by remember { mutableStateOf(prefs.getBoolean(PREF_TRANSLATION_SHOW_BUTTON, true)) }
+    var offerEnabled by remember { mutableStateOf(prefs.getBoolean(PREF_TRANSLATION_OFFER, false)) }
+    var showButton by remember { mutableStateOf(prefs.getBoolean(PREF_TRANSLATION_SHOW_BUTTON, false)) }
     var loading by remember { mutableStateOf(true) }
     var engineSupported by remember { mutableStateOf(true) }
     var models by remember { mutableStateOf<List<TranslationModel>?>(null) }

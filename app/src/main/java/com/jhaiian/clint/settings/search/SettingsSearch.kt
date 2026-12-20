@@ -106,7 +106,20 @@ private fun MutableList<SettingsSearchEntry>.category(destination: SettingsDesti
 }
 
 internal fun buildSettingsSearchEntries(context: Context): List<SettingsSearchEntry> = buildList {
-    SettingsDestination.entries.filter { it.parent == null }.forEach { category(it) }
+    // === HIDDEN_LEGACY_FEATURE: settings_search_hidden_destinations ===
+    val hiddenDestinations = setOf(
+        SettingsDestination.ACCESSIBILITY,
+        SettingsDestination.SITE_SETTINGS,
+        SettingsDestination.PARENTAL_CONTROLS,
+        SettingsDestination.MISC,
+        SettingsDestination.DEBUG,
+        SettingsDestination.SUPPORT_CLINT,
+        SettingsDestination.HOMEPAGE,
+        SettingsDestination.SUGGESTIONS
+    )
+    SettingsDestination.entries
+        .filter { it.parent == null && it !in hiddenDestinations }
+        .forEach { category(it) }
 
     page(context, SettingsDestination.LOOK_AND_FEEL, LookAndFeelSettings.groups)
 
@@ -114,17 +127,16 @@ internal fun buildSettingsSearchEntries(context: Context): List<SettingsSearchEn
 
     page(context, SettingsDestination.VIDEO_PLAYER, VideoPlayerRows.groups)
 
-    page(context, SettingsDestination.HOMEPAGE, HomepageRows.groups)
-
-    page(context, SettingsDestination.SUGGESTIONS, SuggestionRows.groups)
+    // === HIDDEN_LEGACY_FEATURE: homepage_and_suggestions_search ===
+    // page(context, SettingsDestination.HOMEPAGE, HomepageRows.groups)
+    // page(context, SettingsDestination.SUGGESTIONS, SuggestionRows.groups)
 
     page(context, SettingsDestination.PRIVACY, PrivacySettings.groups)
 
-    page(context, SettingsDestination.PARENTAL_CONTROLS, ParentalSettings.groups)
-
-    page(context, SettingsDestination.SITE_SETTINGS, SiteSettings.groups)
-
-    page(context, SettingsDestination.ACCESSIBILITY, AccessibilitySettings.groups)
+    // === HIDDEN_LEGACY_FEATURE: parental_site_accessibility_search ===
+    // page(context, SettingsDestination.PARENTAL_CONTROLS, ParentalSettings.groups)
+    // page(context, SettingsDestination.SITE_SETTINGS, SiteSettings.groups)
+    // page(context, SettingsDestination.ACCESSIBILITY, AccessibilitySettings.groups)
 
     page(context, SettingsDestination.DATA_SAVER, DataSaverSettings.groups)
 
@@ -140,7 +152,8 @@ internal fun buildSettingsSearchEntries(context: Context): List<SettingsSearchEn
 
     page(context, SettingsDestination.FIND_IN_PAGE, FindSettings.groups)
 
-    page(context, SettingsDestination.MISC, MiscSettings.groups)
+    // === HIDDEN_LEGACY_FEATURE: misc_settings_search ===
+    // page(context, SettingsDestination.MISC, MiscSettings.groups)
 
     page(context, SettingsDestination.ABOUT, AboutSettings.groups)
 }

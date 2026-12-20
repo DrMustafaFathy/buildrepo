@@ -30,7 +30,7 @@ class SetupUiState(
 
     var addressBarPosition by mutableStateOf("top")
     var menuStyle by mutableStateOf("popup")
-    var scrollHideMode by mutableStateOf("off")
+    var scrollHideMode by mutableStateOf("search_bar")
 
     var engine by mutableStateOf("duckduckgo")
     var customEngineName by mutableStateOf("")
